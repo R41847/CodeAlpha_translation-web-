@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Translator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌍 AI Translator Web App</h1>
+
+    <form method="POST">
+
+        <textarea name="text" placeholder="Enter text..." required></textarea>
+
+        <div class="row">
+
+            <div>
+                <label>From:</label>
+                <select name="source">
+                    <option value="en">English</option>
+                    <option value="ar">Arabic</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                </select>
+            </div>
+
+            <div>
+                <label>To:</label>
+                <select name="target">
+                    <option value="ar">Arabic</option>
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Translate 🚀</button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="box">
+        <h3>Original Text</h3>
+        <p>{{ result.original }}</p>
+    </div>
+
+    <div class="box">
+        <h3>Clean Text</h3>
+        <p>{{ result.clean }}</p>
+    </div>
+
+    <div class="box">
+        <h3>Translated Text</h3>
+        <p id="translated">{{ result.translated }}</p>
+        <button onclick="copyText()">Copy</button>
+        {% if history %}
+
+<div class="box">
+    <h3>History</h3>
+
+    {% for item in history %}
+        <p>
+            {{ item.original }} ➜ {{ item.translated }}
+        </p>
+    {% endfor %}
+
+</div>
+
+{% endif %}
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+function copyText() {
+    let text = document.getElementById("translated").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied!");
+}
+</script>
+<div id="sidebar" class="sidebar">
+    <h3>📜 History</h3>
+
+    {% if history %}
+        {% for item in history %}
+            <p>{{ item.original }} ➜ {{ item.translated }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No history yet</p>
+    {% endif %}
+</div>
+
+<button class="toggle-btn" onclick="toggleSidebar()">☰ History</button>
+<script>
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+</script>
+</body>
+</html>
